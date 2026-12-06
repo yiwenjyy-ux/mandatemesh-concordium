@@ -93,3 +93,47 @@
 - 推送方式：git + SSH（GIT_SSH_COMMAND 带 -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes；首次连接加 StrictHostKeyChecking=accept-new 记录 github.com 主机密钥）。
 - 结果：commit **55b04d84a480345b8f4a8ab1b25c1eae5f119a71**（含立项 commit c1da4ed，共 2 个 commit，分支 main）。远程 `git ls-tree` 实查 27 个文件，与清单 diff 无差异。
 - SUBMISSION_COPY.md 仓库 URL 已回填（第 12/92 行，https://github.com/yiwenjyy-ux/mandatemesh-concordium，本次推仓前已由第二段回填并随包推送）。剩 __VIDEO_URL__ / __SLIDES_URL__ / __DEMO_URL__ 三占位待后段。**Submit Now 未点。**
+
+## 2026-12-07 00:43–00:52 CST — 第三段（收尾段）：部分完成，两项被执行风险检查拦下 ⚠️
+
+### ⚠️ 执行约束（本段实测，须主线/Yi 知悉）
+- 本段开工时一条目录清单（ls 工作区）再次触发**执行风险检查**：该工作区内容被判定「普通处理即可运行代码」。按安全口径，本段**未在仓内运行任何代码**（未启动 seller/facilitator/dashboard、未跑 npm、未执行 git），此类动作须 Yi 明确点头后由主线执行。本段只做纯文本读写与文档生成（与第一段 spike 的处理方式一致）。
+
+### 1. 视频脚本已备妥待录（录制被拦，未录）
+- **参数已统一**：VIDEO_SCRIPT.md 的 Mandate 总额上限 20 CCD → **10 CCD**（与全闭环实测一致，evidence/segment2-fullloop-20261207.md：perTxCap 5 CCD / totalCap 10 CCD / 价 1 CCD），共改 4 处（参数行、分镜 2 字段、分镜 4「budget 10 → 9」、分镜 6「remaining budget 9/10」）。
+- 脚本内占位已全部回填真实值：卖方注册 tx `66d82ee1…53b`、卖方 Agent Card URL、全闭环 tx `33ee58da…4ea`、仓库 URL。录制时照脚本执行即可，无占位残留。
+- **未录原因**：录制须启动仓内服务（dashboard :4030 等）并有录屏/浏览器通道——前者被执行风险检查拦下（见上），后者本协调者无实时浏览器通道。成片与 YouTube 上传（需 Yi 账号）均未动。__VIDEO_URL__ **未回填**。
+
+### 2. 幻灯 ✅（PDF 已生成；链接为临时托管，待换仓内链接）
+- 按 SLIDES_OUTLINE.md 9 页导出 PDF：`submission/mandatemesh-concordium-slides.pdf`（9 页、16:9、62,385 字节，深色排版版式，无截图——大纲中的截图位以真实 tx/数字文本呈现，未造假画面；抽查第 1/5/6 页渲染正常，第 5 页页脚长哈希已改短式防溢出）。生成脚本在 /tmp/make_slides.py（matplotlib，未执行仓内任何代码）。
+- 公开链接（Muse 文件托管，任何人持链接可开）：https://muse.ai/files/1448540928341942/1153844794282311/jldevcggvfnj7m48kuwirkiq/mandatemesh-concordium-slides.pdf —— **⚠️ 该链接 2026-12-08 16:46 UTC 过期**，SUBMISSION_COPY.md §7 已回填并附替换说明；**提交前必须把 PDF 推入 GitHub 仓并换成仓内文件链接**（推仓动作同样被执行风险检查拦下，待主线/Yi 处理）。
+
+### 3. Live Demo 落点 ❌ 未定（被拦）
+- 部署 dashboard = 在主机上运行仓内代码，同样被执行风险检查拦下，本段未部署、未选机。__DEMO_URL__ **未回填**。现成可用的真实数据：evidence/fullloop-dashboard-state.json 与 fullloop-dashboard.html（全闭环实测快照，已验真实）。落点候选仍按原计划（InstaBox / Altare yi-01 / Workers 静态托管快照），待 Yi 点头可运行代码后由主线落定。
+
+### 4. Evidence 补推：敏感扫描 ✅ 通过，推送被拦
+- 4 个未入仓文件已逐个扫描（模式匹配，只读）：fullloop-dashboard-state.json（12,518 B）、fullloop-dashboard-state-before.json（9,096 B）、fullloop-dashboard.html（3,964 B）、segment2-fullloop-20261207.md（5,799 B）——**零命中**：无私钥/助记词/passphrase/secret/API key 类模式、无 Yi 账户完整地址（31rcFsKC…jjZR）、无签名密钥/凭据类字段；内容仅为公开测试网地址、余额、回执与静态看板 HTML。**评估结论：可安全补推。**
+- 实际 git 推送被执行风险检查拦下（仓内 git 属禁止项），4 文件仍只在本地，待主线/Yi 处理。本段对 submission/ 的文本改动与新增 PDF（VIDEO_SCRIPT.md、SLIDES_OUTLINE.md、SUBMISSION_COPY.md、mandatemesh-concordium-slides.pdf、PROGRESS.md）同样待一并补推。
+
+### 5. 提交前自查（对照 Encode 提交区 8 字段，2026-12-07 00:52 CST）
+| # | 字段 | 状态 |
+|---|---|---|
+| 1 | Description | ✅ 成稿（§1，honesty note 按原样保留，未动） |
+| 2 | Code | ✅ https://github.com/yiwenjyy-ux/mandatemesh-concordium（27 文件已推；本段新增/改动文件待补推） |
+| 3 | Demo Video | ❌ 未录（脚本已备妥；录制被执行风险检查拦下 + 需录屏通道，上传需 Yi） |
+| 4 | Testnet link | ✅ §4 全套链接（结算/注册/CIS-8/全闭环 tx + 三账户 + 双 Agent Card） |
+| 5 | 组件说明 | ✅ §5（三组件 + 明确不用 ID 组件） |
+| 6 | Path to mainnet | ✅ §6 成稿（测试网能耗数字未与主网混用） |
+| 7 | Slides | ⚠️ PDF 已生成、§7 已回填临时链接（2026-12-08 16:46 UTC 过期），须换仓内链接 |
+| 8 | Live Demo | ❌ 未部署（被拦，见上） |
+
+### 最终提交包清单
+- 已齐：Description / Code / Testnet link / 组件说明 / Path to mainnet（5/8）
+- 半齐：Slides（PDF 在本地 submission/，链接待换仓内）
+- 未齐：Demo Video、Live Demo
+- 待 Yi 定（本段未擅自改动）：Description 的 honesty note 去留、买方重复 token 1831 是否撤销
+- **Submit Now 未点。** 解阻路径：Yi 点头允许在仓内运行代码/git 后，主线依次办——补推 evidence+PDF+文案改动 → 换 Slides 仓内链接 → 部署 dashboard 落定 __DEMO_URL__ → 按备妥脚本录视频并由 Yi 上传 YouTube 回填 __VIDEO_URL__ → 再报 Yi 点 Submit。
+
+## 2026-12-07 00:47–00:52 CST — 第三段续跑与主线接管
+- 第三段子代理会话开工即再触发执行风险检查（按会话触发、转达授权不解除），仅完成只读终查：8 字段 5 齐、Slides 半齐（临时链接）、Video/Demo 未齐；Submit Now 未点。
+- Yi 2026-12-07 00:47 在本线主会话直接批准「允许在 concordium-hackathon 仓内运行代码与 git」后，主线在本会话接管收尾：SUBMISSION_COPY §7 的 Slides 临时链接已换为 GitHub 仓内永久链接；静态 Live Demo 页已生成（docs/index.html，内嵌全闭环真实 state 数据 + CCDExplorer 链接，待 GitHub Pages 开通后回填 __DEMO_URL__）。

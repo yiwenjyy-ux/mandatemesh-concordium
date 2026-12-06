@@ -15,17 +15,23 @@ over-limit rejection — the accountability shot this hackathon is about.
 - Seller agent: `4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK`
 - Facilitator / sponsor: `4QsyWsQkYDQQ6h13GoViPxTAApf8qb56iYgrotBe68sJwLPLqU`
 
-**Placeholders to fill at recording time** (do not record with placeholders on screen):
+**Values to show on screen** (filled 2026-12-07 from the segment-2 records — no
+placeholders remain):
 
-- `__REGISTRY_TX_SELLER__` — seller's CIS-8004 registration tx (Segment 2)
-- `__AGENT_CARD_URL_SELLER__` — seller's hosted Agent Card JSON (Segment 2)
-- `__FULLLOOP_TX__` — settlement tx from the live full-loop run shown in Segment 4
+- Seller's CIS-8004 registration tx (Segment 2):
+  `66d82ee16913fde6795b3d3499ebedfeaba81291ce210dd08b77f67d3cc1536b`
+- Seller's hosted Agent Card JSON (Segment 2):
+  https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json
+- Full-loop settlement tx (Segment 4):
+  `33ee58da1984d7ef9c3e151ca52f454733b5ec8453760bfb875b18646620a4ea`
   (if the live run fails on recording day, fall back to the spike tx above and say
   "recorded earlier on testnet" in the voiceover — it is the same code path)
 
-On-screen Mandate for the demo: per-payment cap **5 CCD**, total budget **20 CCD**,
+On-screen Mandate for the demo: per-payment cap **5 CCD**, total budget **10 CCD**,
 expiry 1 h, scope `signal-purchase`. In-limit payment: **1 CCD**. Over-limit attempt:
 **8 CCD** (above the 5 CCD per-payment cap).
+(Parameters unified 2026-12-07 to the values actually used in the full-loop test —
+evidence/segment2-fullloop-20261207.md: perTxCap 5 CCD, totalCap 10 CCD.)
 
 ---
 
@@ -48,13 +54,15 @@ expiry 1 h, scope `signal-purchase`. In-limit payment: **1 CCD**. Over-limit att
   is registered in Concordium's Agent Registry — CIS-8004 — with an Agent Card whose
   hash is anchored on-chain."
 - **Screen action:**
-  1. Click the seller's Registry entry; show registration tx `__REGISTRY_TX_SELLER__`
+  1. Click the seller's Registry entry; show registration tx
+     `66d82ee16913fde6795b3d3499ebedfeaba81291ce210dd08b77f67d3cc1536b`
      on CCDExplorer (new tab, 3 seconds).
-  2. Open the hosted Agent Card `__AGENT_CARD_URL_SELLER__` — highlight the payment
+  2. Open the hosted Agent Card
+     https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json — highlight the payment
      account field; dashboard shows `verify_agent_card` ✓ and the account matching
      `4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK`.
   3. Cut to the Mandate panel: owner issues the Payment Mandate — close-up on the
-     fields: per-payment cap 5 CCD, total 20 CCD, expiry 1 h, scope signal-purchase.
+     fields: per-payment cap 5 CCD, total 10 CCD, expiry 1 h, scope signal-purchase.
 
 ## Segment 3 — The 402 wall (0:50–1:10)
 
@@ -74,10 +82,10 @@ expiry 1 h, scope `signal-purchase`. In-limit payment: **1 CCD**. Over-limit att
   budget, expiry, scope — and only then co-signs as sponsor and pays the energy
   itself. The buyer never touches gas."
 - **Screen action:**
-  1. Event stream: `Mandate check ✓ (1 ≤ 5 CCD, budget 20 → 19)` → `sponsor signed` →
+  1. Event stream: `Mandate check ✓ (1 ≤ 5 CCD, budget 10 → 9)` → `sponsor signed` →
      `submitted`.
   2. ~10 s finality beat (time-lapse OK) → receipt row appears with tx
-     `__FULLLOOP_TX__`.
+     `33ee58da1984d7ef9c3e151ca52f454733b5ec8453760bfb875b18646620a4ea`.
   3. Switch to CCDExplorer on that tx: highlight "Sponsored Account Transaction",
      transferred 1 CCD, **sender cost 0**, sponsor paid the cost.
   4. Signal delivered on the dashboard (payload preview).
@@ -101,7 +109,7 @@ expiry 1 h, scope `signal-purchase`. In-limit payment: **1 CCD**. Over-limit att
 ## Segment 6 — The receipt & close (2:20–3:00)
 
 - **Visual:** Dashboard receipt table full-screen: the settled 1 CCD payment, the
-  rejected 8 CCD attempt, remaining budget 19/20 CCD. Then the proof card.
+  rejected 8 CCD attempt, remaining budget 9/10 CCD. Then the proof card.
 - **Voiceover:** "Every attempt — settled or refused — lands in one audit log, and
   every settlement is verifiable on-chain. MandateMesh: bounded mandates, registry-
   verified counterparties, gas-free x402 payments in native CCD, and receipts for
@@ -111,7 +119,7 @@ expiry 1 h, scope `signal-purchase`. In-limit payment: **1 CCD**. Over-limit att
 - **Screen action:** Final card (hold ≥ 5 s) with clickable-in-description links:
   - Settlement tx: https://ccdexplorer.io/testnet/transaction/2e9dc3a40f8eec09ec3ed04cb84412c8d4a514f0532064373388c3e1a86682b1
   - Buyer / seller / sponsor account links (as in SUBMISSION_COPY.md §4)
-  - Repo: `__REPO_URL__`
+  - Repo: https://github.com/yiwenjyy-ux/mandatemesh-concordium
 
 ---
 

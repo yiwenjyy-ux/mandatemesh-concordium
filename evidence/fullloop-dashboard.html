@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MandateMesh × Concordium — Dashboard</title>
+<style>
+  body { font-family: ui-monospace, Menlo, monospace; background: #0b0e14; color: #d6deeb; margin: 2rem; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1rem; color: #82aaff; margin-top: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .card { background: #11151f; border: 1px solid #1f2430; border-radius: 8px; padding: 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  td, th { border-bottom: 1px solid #1f2430; padding: 0.35rem 0.5rem; text-align: left; word-break: break-all; vertical-align: top; }
+  .ev { font-size: 0.8rem; white-space: pre-wrap; }
+  .amt { color: #addb67; } .dim { color: #697098; }
+  .ok { color: #addb67; font-weight: bold; } .rej { color: #ff5874; font-weight: bold; }
+  a { color: #82aaff; }
+</style>
+</head>
+<body>
+<h1>MandateMesh × Concordium — Agent Commerce Dashboard <span class="dim" id="net"></span></h1>
+
+<h2>Agent Cards</h2>
+<div class="grid" id="cards"></div>
+
+<h2>Accounts (testnet)</h2>
+<div class="card"><table id="accounts"><tr><th>Role</th><th>Address</th><th>Balance</th></tr></table></div>
+
+<h2>Settlement Receipts (on-chain)</h2>
+<div class="card"><table id="receipts"><tr><th>Time</th><th>Amount</th><th>Payee</th><th>Transaction (CCDExplorer)</th></tr></table></div>
+
+<h2>Mandate Check Results (facilitator audit log)</h2>
+<div class="card"><table id="audit"><tr><th>Time</th><th>Decision</th><th>Amount</th><th>Purpose</th><th>Detail</th></tr></table></div>
+
+<h2>Event Feed</h2>
+<div class="card ev" id="events"></div>
+
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function refresh() {
+  const s = await (await fetch('/api/state')).json();
+  document.getElementById('net').textContent = '· ' + s.network;
+  document.getElementById('cards').innerHTML = s.agentCards.map(c =>
+    `<div class="card"><b>${esc(c.name)}</b> <span class="dim">(${esc(c.role)})</span><br>` +
+    `<span class="dim">${esc(c.account)}</span><br>${esc(c.description)}<br>` +
+    `<span class="dim">services: ${c.services.map(esc).join(' · ')}</span></div>`).join('');
+  document.getElementById('accounts').innerHTML =
+    '<tr><th>Role</th><th>Address</th><th>Balance</th></tr>' +
+    Object.entries(s.accounts).map(([role, a]) =>
+      `<tr><td>${esc(role)}</td><td><a href="${esc(a.explorerUrl)}">${esc(a.address)}</a></td>` +
+      `<td class="amt">${a.ccd === null ? '<span class="dim">unavailable</span>' : esc(a.ccd) + ' CCD'}</td></tr>`).join('');
+  document.getElementById('receipts').innerHTML =
+    '<tr><th>Time</th><th>Amount</th><th>Payee</th><th>Transaction (CCDExplorer)</th></tr>' +
+    (s.receipts.map(r =>
+      `<tr><td>${esc(r.ts)}</td><td class="amt">${esc(r.amountCcd)} CCD</td><td>${esc(r.payTo)}</td>` +
+      `<td><a href="${esc(r.explorerUrl)}">${esc(r.txHash)}</a></td></tr>`).join('') ||
+      '<tr><td colspan="4" class="dim">no settlements yet</td></tr>');
+  document.getElementById('audit').innerHTML =
+    '<tr><th>Time</th><th>Decision</th><th>Amount</th><th>Purpose</th><th>Detail</th></tr>' +
+    (s.audit.map(a => {
+      const detail = a.decision === 'approved'
+        ? `<a href="${esc(a.explorerUrl || '')}">${esc(a.txHash || '')}</a>`
+        : esc((a.reasons || []).join('; '));
+      return `<tr><td>${esc(a.ts)}</td><td class="${a.decision === 'approved' ? 'ok' : 'rej'}">${esc(a.decision.toUpperCase())}</td>` +
+        `<td>${esc(a.amountMicroCcd)} µCCD</td><td>${esc(a.purpose)}</td><td>${detail}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" class="dim">no mandate checks yet</td></tr>');
+  document.getElementById('events').textContent =
+    s.events.map(e => `${e.ts} [${e.source}] ${e.type}`).join('\n');
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

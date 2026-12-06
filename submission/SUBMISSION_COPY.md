@@ -11,7 +11,7 @@
 |---|---|---|
 | Public code repository URL | https://github.com/yiwenjyy-ux/mandatemesh-concordium | ✅ filled 2026-12-07 |
 | `__VIDEO_URL__` | Demo video URL (≤ 3 min) | ⏳ 待录制后回填 |
-| `__SLIDES_URL__` | Slide deck URL | ⏳ 待 deck 导出后回填 |
+| `__SLIDES_URL__` | Slide deck URL | ⚠️ 已回填临时链接 2026-12-07（Muse 文件托管，**2026-12-08 16:46 UTC 过期**）——PDF 已生成（submission/mandatemesh-concordium-slides.pdf），**提交前必须换成 GitHub 仓内文件链接**（待 PDF 推仓后替换） |
 | `__DEMO_URL__` | Live dashboard URL | ⏳ 待部署后回填 |
 | Buyer agent's CIS-8004 Registry registration tx | https://ccdexplorer.io/testnet/transaction/066a8dcdf304fc3c9f0aa0e7f0895938137bebb2b5df05995dcddd40966c383b (token 1830) | ✅ filled 2026-12-07 |
 | Seller agent's CIS-8004 Registry registration tx | https://ccdexplorer.io/testnet/transaction/66d82ee16913fde6795b3d3499ebedfeaba81291ce210dd08b77f67d3cc1536b (token 1832) | ✅ filled 2026-12-07 |
@@ -220,7 +220,10 @@ mainnet is a hardening and identity step, not a rewrite.
 
 ## 7. Slides
 
-__SLIDES_URL__
+https://github.com/yiwenjyy-ux/mandatemesh-concordium/blob/main/submission/mandatemesh-concordium-slides.pdf
+
+*(The deck PDF is `submission/mandatemesh-concordium-slides.pdf` in this
+repository — the link above is the permanent GitHub file link.)*
 
 ---
 

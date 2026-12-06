@@ -95,7 +95,7 @@ copy: proven = the sponsored x402 settlement; in-progress items are labelled as 
 - **Points:**
   - Bounded mandates · Registry-verified counterparties · gas-free native-CCD x402 ·
     receipts for everything.
-  - Links: repo `__REPO_URL__` · live demo `__DEMO_URL__` · settlement tx
+  - Links: repo https://github.com/yiwenjyy-ux/mandatemesh-concordium · live demo `__DEMO_URL__` · settlement tx
     https://ccdexplorer.io/testnet/transaction/2e9dc3a40f8eec09ec3ed04cb84412c8d4a514f0532064373388c3e1a86682b1
 - **Visual:** Repeat of slide 1 arrow graphic, now with a green check on each step;
   links large and legible (this slide stays on screen during Q&A).
