@@ -3,7 +3,7 @@
 **赛事**：Concordium Trusted Agents Hackathon（Encode Club 主办）
 **截止**：2026-12-09 23:59 UTC（北京时间 12-10 07:59）
 **奖金**：前三名各 1M CCD（共 3M CCD；CCD ≈ $0.0025，1M ≈ $2,500，以 2026-11-29 扫描价计）
-**状态**：立项准备完成，**未注册、未提交**；业务代码等 HSK 主线 2026-12-03 提交后再移植。
+**状态**：已注册 Encode Club、项目页已建；移植进行中（x402 赞助结算已在测试网跑通、CIS-8004 双 Agent 已注册、CIS-8 跨链绑定已完成，见 registry/REGISTRATION.md）；尚未提交。
 
 ## 项目一句话
 

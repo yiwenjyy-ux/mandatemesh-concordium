@@ -1,5 +1,18 @@
 node_modules/
 *.export
 *.key
+*.pem
 keys/
 .env
+
+# runtime state (regenerated; data/events.jsonl + data/audit.jsonl are demo evidence and stay tracked)
+data/mandates.json
+*.log
+
+# SECRETS — never commit. Real key material lives ONLY in
+# ~/workspace/concordium-hackathon-private/ (outside this repo, referenced by path/env only).
+*seed*
+*identity*
+agent-account*.json
+credentials*
+*-private/

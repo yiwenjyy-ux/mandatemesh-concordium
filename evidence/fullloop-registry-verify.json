@@ -1,0 +1,161 @@
+{
+  "ts": "2026-12-06T16:38:14.347Z",
+  "network": "testnet",
+  "sellerTokenId": "1832",
+  "sellerAccount": "4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK",
+  "expectedHash": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+  "cardUrl": "https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json",
+  "registerTx": "66d82ee16913fde6795b3d3499ebedfeaba81291ce210dd08b77f67d3cc1536b",
+  "mcpTools": [
+    "agent_by_external_reference",
+    "agent_by_token_address",
+    "agent_history",
+    "agent_of",
+    "agent_registry_capabilities",
+    "agents_by_owner",
+    "build_agent_badge",
+    "build_agent_card",
+    "build_cis8_canonical_bytes",
+    "build_cis8_register",
+    "build_cis8_revoke",
+    "build_cis8_update_metadata",
+    "build_register",
+    "build_revoke",
+    "build_set_agent_uri",
+    "build_set_agent_wallet",
+    "build_set_external_reference",
+    "build_set_external_registries",
+    "build_set_metadata",
+    "build_transfer",
+    "build_transfer_admin",
+    "build_update_operator",
+    "build_upgrade",
+    "check_account_badges",
+    "check_badge",
+    "contract_info",
+    "get_agent_wallet",
+    "get_agent_wallet_nonce",
+    "get_badge_json",
+    "get_metadata",
+    "is_active",
+    "list_agents",
+    "network_status",
+    "owner_of_key",
+    "parse_token_address",
+    "recent_registrations",
+    "recent_transfers",
+    "search_agents",
+    "set_agent_wallet_canonical_bytes",
+    "token_address",
+    "verify_agent_card"
+  ],
+  "verifyAgentCardSchema": {
+    "name": "verify_agent_card",
+    "description": "Verify an agent's off-chain card against its on-chain SHA-256 anchor. Fetches `agent_uri` (when `fetch=true`, default), hashes the response body, and compares against the on-chain `metadata_hash`. Returns `match=true` when both are present and equal, `false` on mismatch, `null` when either side is missing (e.g. agent has no agent_uri yet, or fetch was skipped). REST twin (keyed on the badge, not token_id): GET /v1/verify-agent-card/{token_address}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "token_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "fetch": {
+          "type": "boolean",
+          "description": "Fetch agent_uri and recompute the hash. Default true.",
+          "default": true
+        },
+        "network": {
+          "type": "string",
+          "description": "Configured network id; defaults to the server default when omitted.",
+          "enum": [
+            "devnet",
+            "testnet",
+            "mainnet"
+          ],
+          "default": "mainnet"
+        }
+      },
+      "required": [
+        "token_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "verifyAttempts": [
+    {
+      "args": {
+        "network": "testnet",
+        "token_id": "1832"
+      },
+      "result": {
+        "network": "testnet",
+        "token_id": "1832",
+        "on_chain_uri": "https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json",
+        "on_chain_hash_hex": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+        "fetched": {
+          "http_status": 200,
+          "byte_length": 3326,
+          "sha256_hex": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+          "body_preview": "{\n  \"name\": \"MandateMesh Seller\",\n  \"description\": \"MandateMesh seller agent on Concordium testnet. Sells market-data signals per call behind an x402 paywall: responds HTTP 402 with payment requirements, verifies the payment with a facilitator, and delivers the signal only after settlement. Accepts x402 (exact scheme) payments in native CCD on Concordium testnet; settlement uses sponsored transactions so the buyer signs only as sender. Its identity and payment account are anchored in the CIS-8004 Agent Registry so buyers can verify this Agent Card hash on-chain before paying.\",\n  \"url\": \"https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json\",\n  \"version\": \"1.0.0\",\n  \"defaultInputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": []\n  },\n  \"skills\": [\n    {\n      \"id\": \"sell-market-signal\",\n      \"name\": \"Sell market-data signal\",\n      \"description\": \"Delivers a deterministic market-data signal per paid call (1 CCD per signal in the testnet demo).\",\n      \"tags\": [\n        \"market-data\",\n        \"signal\",\n        \"x402\"\n      ]\n    },\n    {\n      \"id\": \"x402-accept-ccd\",\n      \"name\": \"Accept x402 payment in native CCD\",\n      \"description\": \"Issues x402 payment requirements and accepts exact-scheme payments in native CCD on Concordium testnet (network ccd:4221332d34e1694168c2a0c0b3fd0f27, asset CCD, payTo 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK).\",\n      \"tags\": [\n        \"x402\",\n        \"ccd\",\n        \"paywall\"\n      ]\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry\",\n        \"required\": false,\n        \"params\": {\n          \"tokenAddress\": null,\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"services\": {\n            \"x402\": \"x402 exact scheme, native CCD on Concordium testnet (ccd:4221332d34e1694168c2a0c0b3fd0f27); payTo / seller account 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK; price 1 CCD per signal\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/badge-check/4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"provider\": {\n    \"organization\": \"MandateMesh\"\n  }\n}"
+        },
+        "match": true
+      }
+    }
+  ],
+  "verifyAgentCard": {
+    "network": "testnet",
+    "token_id": "1832",
+    "on_chain_uri": "https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json",
+    "on_chain_hash_hex": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+    "fetched": {
+      "http_status": 200,
+      "byte_length": 3326,
+      "sha256_hex": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+      "body_preview": "{\n  \"name\": \"MandateMesh Seller\",\n  \"description\": \"MandateMesh seller agent on Concordium testnet. Sells market-data signals per call behind an x402 paywall: responds HTTP 402 with payment requirements, verifies the payment with a facilitator, and delivers the signal only after settlement. Accepts x402 (exact scheme) payments in native CCD on Concordium testnet; settlement uses sponsored transactions so the buyer signs only as sender. Its identity and payment account are anchored in the CIS-8004 Agent Registry so buyers can verify this Agent Card hash on-chain before paying.\",\n  \"url\": \"https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json\",\n  \"version\": \"1.0.0\",\n  \"defaultInputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": []\n  },\n  \"skills\": [\n    {\n      \"id\": \"sell-market-signal\",\n      \"name\": \"Sell market-data signal\",\n      \"description\": \"Delivers a deterministic market-data signal per paid call (1 CCD per signal in the testnet demo).\",\n      \"tags\": [\n        \"market-data\",\n        \"signal\",\n        \"x402\"\n      ]\n    },\n    {\n      \"id\": \"x402-accept-ccd\",\n      \"name\": \"Accept x402 payment in native CCD\",\n      \"description\": \"Issues x402 payment requirements and accepts exact-scheme payments in native CCD on Concordium testnet (network ccd:4221332d34e1694168c2a0c0b3fd0f27, asset CCD, payTo 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK).\",\n      \"tags\": [\n        \"x402\",\n        \"ccd\",\n        \"paywall\"\n      ]\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry\",\n        \"required\": false,\n        \"params\": {\n          \"tokenAddress\": null,\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"services\": {\n            \"x402\": \"x402 exact scheme, native CCD on Concordium testnet (ccd:4221332d34e1694168c2a0c0b3fd0f27); payTo / seller account 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK; price 1 CCD per signal\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/badge-check/4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"provider\": {\n    \"organization\": \"MandateMesh\"\n  }\n}"
+    },
+    "match": true
+  },
+  "hostedCard": {
+    "httpStatus": 200,
+    "sha256": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+    "bytes": 3326
+  },
+  "localCard": {
+    "sha256": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+    "bytes": 3326
+  },
+  "hashMatchesExpected": true,
+  "hostedEqualsLocal": true,
+  "cardContainsSellerAccount": true,
+  "cardAgentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK",
+  "cardOwner": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK",
+  "cardX402Service": "x402 exact scheme, native CCD on Concordium testnet (ccd:4221332d34e1694168c2a0c0b3fd0f27); payTo / seller account 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK; price 1 CCD per signal",
+  "payToConsistent": true,
+  "summary": {
+    "hashMatchesExpected": true,
+    "hostedEqualsLocal": true,
+    "payToConsistent": true,
+    "verifyAgentCardReturned": true,
+    "verifyRaw": {
+      "network": "testnet",
+      "token_id": "1832",
+      "on_chain_uri": "https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json",
+      "on_chain_hash_hex": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+      "fetched": {
+        "http_status": 200,
+        "byte_length": 3326,
+        "sha256_hex": "0dfc10c93d1c3adbcca29ae3d14b21ec1a1704adfb316e37088866c60ff8064e",
+        "body_preview": "{\n  \"name\": \"MandateMesh Seller\",\n  \"description\": \"MandateMesh seller agent on Concordium testnet. Sells market-data signals per call behind an x402 paywall: responds HTTP 402 with payment requirements, verifies the payment with a facilitator, and delivers the signal only after settlement. Accepts x402 (exact scheme) payments in native CCD on Concordium testnet; settlement uses sponsored transactions so the buyer signs only as sender. Its identity and payment account are anchored in the CIS-8004 Agent Registry so buyers can verify this Agent Card hash on-chain before paying.\",\n  \"url\": \"https://raw.githubusercontent.com/yiwenjyy-ux/mandatmesh/master/concordium-registry/seller-agent-card.json\",\n  \"version\": \"1.0.0\",\n  \"defaultInputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": []\n  },\n  \"skills\": [\n    {\n      \"id\": \"sell-market-signal\",\n      \"name\": \"Sell market-data signal\",\n      \"description\": \"Delivers a deterministic market-data signal per paid call (1 CCD per signal in the testnet demo).\",\n      \"tags\": [\n        \"market-data\",\n        \"signal\",\n        \"x402\"\n      ]\n    },\n    {\n      \"id\": \"x402-accept-ccd\",\n      \"name\": \"Accept x402 payment in native CCD\",\n      \"description\": \"Issues x402 payment requirements and accepts exact-scheme payments in native CCD on Concordium testnet (network ccd:4221332d34e1694168c2a0c0b3fd0f27, asset CCD, payTo 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK).\",\n      \"tags\": [\n        \"x402\",\n        \"ccd\",\n        \"paywall\"\n      ]\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry\",\n        \"required\": false,\n        \"params\": {\n          \"tokenAddress\": null,\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"services\": {\n            \"x402\": \"x402 exact scheme, native CCD on Concordium testnet (ccd:4221332d34e1694168c2a0c0b3fd0f27); payTo / seller account 4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK; price 1 CCD per signal\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/badge-check/4EwtwXqUpczLaCVjHJQ91JTK4fXd6AcHUMrTTxNUvQchexfFsK\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"provider\": {\n    \"organization\": \"MandateMesh\"\n  }\n}"
+      },
+      "match": true
+    }
+  }
+}
