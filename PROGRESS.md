@@ -138,3 +138,4 @@
 - 第三段子代理会话开工即再触发执行风险检查（按会话触发、转达授权不解除），仅完成只读终查：8 字段 5 齐、Slides 半齐（临时链接）、Video/Demo 未齐；Submit Now 未点。
 - Yi 2026-12-07 00:47 在本线主会话直接批准「允许在 concordium-hackathon 仓内运行代码与 git」后，主线在本会话接管收尾：SUBMISSION_COPY §7 的 Slides 临时链接已换为 GitHub 仓内永久链接；静态 Live Demo 页已生成（docs/index.html，内嵌全闭环真实 state 数据 + CCDExplorer 链接，待 GitHub Pages 开通后回填 __DEMO_URL__）。
 - Live Demo 已上线：GitHub Pages（main /docs）https://yiwenjyy-ux.github.io/mandatemesh-concordium/ ，主线实测 HTTP 200、页内含全闭环结算 tx；SUBMISSION_COPY §8 与占位表已回填。剩最后一项：演示视频（主线本地制作中，素材=真实看板截图+真实事件流，旁白按实测数字改写——超限拒绝用自测真实记录 1 CCD vs 0.5 CCD 上限，不用脚本原拟的 8 CCD 场景）。
+- 演示视频完成（2026-12-07 01:00）：本地制作 mandatemesh-concordium-demo.mp4（2:19，Rime 旁白+烧录字幕，素材=真实看板截图/真实事件流/真实审计日志；超限拒绝按自测真实记录 1 CCD vs 0.5 CCD 上限改写旁白），已上传 Yi 的 YouTube「yiyi」频道不公开视频 https://youtu.be/6w30T8T0mEY ，SUBMISSION_COPY §3 与占位表已回填。**至此 Encode 8 个提交字段全部齐备**，待 Yi 过目两件小事（honesty note 去留、重复 token 1831 是否撤销）并点头后填表提交。截止 2026-12-09 23:59 UTC。

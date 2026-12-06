@@ -10,7 +10,7 @@
 | Item | What goes there | Status |
 |---|---|---|
 | Public code repository URL | https://github.com/yiwenjyy-ux/mandatemesh-concordium | ✅ filled 2026-12-07 |
-| `__VIDEO_URL__` | Demo video URL (≤ 3 min) | ⏳ 待录制后回填 |
+| `https://youtu.be/6w30T8T0mEY` | Demo video URL (≤ 3 min) | ✅ 已回填 2026-12-07（YouTube 不公开视频，yiyi 频道，2:20） |
 | `__SLIDES_URL__` | Slide deck URL | ⚠️ 已回填临时链接 2026-12-07（Muse 文件托管，**2026-12-08 16:46 UTC 过期**）——PDF 已生成（submission/mandatemesh-concordium-slides.pdf），**提交前必须换成 GitHub 仓内文件链接**（待 PDF 推仓后替换） |
 | `https://yiwenjyy-ux.github.io/mandatemesh-concordium/` | Live dashboard URL | ✅ 已回填 2026-12-07（GitHub Pages，main 分支 /docs，实测 200、真实闭环数据在页） |
 | Buyer agent's CIS-8004 Registry registration tx | https://ccdexplorer.io/testnet/transaction/066a8dcdf304fc3c9f0aa0e7f0895938137bebb2b5df05995dcddd40966c383b (token 1830) | ✅ filled 2026-12-07 |
@@ -98,7 +98,7 @@ buyer/seller agents, facilitator with Mandate policy check, and the audit dashbo
 
 ## 3. Demo Video
 
-__VIDEO_URL__
+https://youtu.be/6w30T8T0mEY
 
 *What the video shows (2–3 min): the buyer agent verifies the seller's Agent Card in
 the Registry, gets a 402, pays 1 CCD inside its Mandate via a sponsored transaction
