@@ -85,3 +85,11 @@
 ### 5. ⚠️ 唯一卡点：GitHub 新仓建不了
 - 连接器 create_repository 返回 403（Muse GitHub App 安装权限不含建仓）、gh CLI 未登录、本地 git push 无凭据——`yiwenjyy-ux/mandatemesh-concordium` 尚未创建。推送包已备妥验过：27 个文件、156,217 字节（WALLET.md、data/、node_modules、*.log 均已排除，敏感扫描通过），仓一建好用连接器 push-files 即可一次推完。
 - 解法二选一（须主线/Yi）：① Yi 在 github.com 手动建空公开仓 mandatemesh-concordium（勿勾初始化选项）并确认 GitHub App 安装范围含该仓；② 由能操作 Yi 已登录 Chrome 的浏览器通道代建。**Submit Now 未点**，等提交包齐 + 主线报 Yi 后再提交。
+
+## 2026-12-07 00:41–00:47 CST — 第三段先行件：GitHub 推仓 ✅（卡点已解）
+
+- 空仓已由 Yi/主线建好：https://github.com/yiwenjyy-ux/mandatemesh-concordium（公开、空仓）。
+- 按 /tmp/concordium-manifest.txt 的 27 文件清单精确推送（与协调者备包清单逐项一致）：本地跟踪文件恰 27 个，WALLET.md、data/、node_modules、*.log 及 4 个未入清单的 evidence 文件均未推。推前复扫：清单文件仅有 lib/config.js 对仓库外密钥文件的**路径引用**（运行时读取），无任何密钥材料、无 Yi 账户（31rcFs…）引用。
+- 推送方式：git + SSH（GIT_SSH_COMMAND 带 -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes；首次连接加 StrictHostKeyChecking=accept-new 记录 github.com 主机密钥）。
+- 结果：commit **55b04d84a480345b8f4a8ab1b25c1eae5f119a71**（含立项 commit c1da4ed，共 2 个 commit，分支 main）。远程 `git ls-tree` 实查 27 个文件，与清单 diff 无差异。
+- SUBMISSION_COPY.md 仓库 URL 已回填（第 12/92 行，https://github.com/yiwenjyy-ux/mandatemesh-concordium，本次推仓前已由第二段回填并随包推送）。剩 __VIDEO_URL__ / __SLIDES_URL__ / __DEMO_URL__ 三占位待后段。**Submit Now 未点。**
